@@ -1,9 +1,6 @@
 //este codigo solo es valido en linux/mac; en windows no funciona. No funciona porque se depende de una funcion con codigos ansi los cuales el cmd de windows no soporta
 //ademas, la paleta de colores de windows es muy limitada y no permite colores RGB, solo 16 colores, así que tampoco se imprimiría bien en pantalla
 
-//la logica está escrita todo lo larga que pueda ser, porque me he querido limitar a la sintaxis que dio el profesor hasta la fecha
-//podria ser mucho mas corta, pero prefiero dejarlo así y actualizarlo una vez demos la sintaxis nueva
-
 import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
