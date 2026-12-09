@@ -8,29 +8,33 @@ import java.io.InputStreamReader;
 
 public class imagenes {
     public static void main(String args[]){
-        int width, height, twidth = 0, theight = 0;
-        try{
-            width = getTputValue("cols");
-            height = getTputValue("lines");
-            System.out.println("Terminal -> Width: " + width + ", Height: " + height);
-        } catch (Exception e) {
-            System.out.println("Error getting terminal size: " + e.getMessage());
-            return;
+        if(args.length!=1){
+            System.out.println("Sintaxis incorrecta. Se ejecuta con java imagenes imagen.png");
+        } else {
+            int width, height, twidth = 0, theight = 0;
+            try{
+                width = getTputValue("cols");
+                height = getTputValue("lines");
+                System.out.println("Terminal -> Width: " + width + ", Height: " + height);
+            } catch (Exception e) {
+                System.out.println("Error getting terminal size: " + e.getMessage());
+                return;
+            }
+            BufferedImage image = null;
+            try {
+                File imageFile = new File(args[0]);
+                image = ImageIO.read(imageFile);
+                twidth = image.getWidth();
+                theight = image.getHeight();
+                System.out.println("Imagen -> Width: " + twidth + ", Height: " + theight);
+            } catch (IOException e) {
+                System.out.println("Error reading the image: " + e.getMessage());
+                return;
+            }
+            char [][] pantalla = new char [height][width];
+            pantalla = convertirImagenACaracteres(image, width, height, twidth, theight);
+            imprimirCaracteres(pantalla);
         }
-        BufferedImage image = null;
-        try {
-            File imageFile = new File("ricky.png");
-            image = ImageIO.read(imageFile);
-            twidth = image.getWidth();
-            theight = image.getHeight();
-            System.out.println("Imagen -> Width: " + twidth + ", Height: " + theight);
-        } catch (IOException e) {
-            System.out.println("Error reading the image: " + e.getMessage());
-            return;
-        }
-        char [][] pantalla = new char [height][width];
-        pantalla = convertirImagenACaracteres(image, width, height, twidth, theight);
-        imprimirCaracteres(pantalla);
     }
 
     public static int getTputValue(String arg) throws Exception {
